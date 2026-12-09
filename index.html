@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="gold" data-mode="light">
+<html lang="ar" dir="rtl" data-theme="gold" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,35 +11,56 @@
   --radius:14px;
   --font:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic",Tahoma,Arial,sans-serif;
 }
-/* ---- gold theme ---- */
+/* ---- gold theme (default): black + shiny metallic gold ---- */
+html[data-theme="gold"]{
+  --brand:#d4af37; --brand2:#f1d27a; --brand-ink:#241a02;
+  --brand-grad:linear-gradient(135deg,#9a7418 0%,#d4af37 32%,#f6e27a 52%,#b8860b 78%,#e8c766 100%);
+  --gold-text:linear-gradient(100deg,#bf953f 0%,#fcf6ba 28%,#d4af37 52%,#fbf5b7 76%,#aa771c 100%);
+  --header:#0a0805; --header-ink:#f1d27a; --header-line:rgba(212,175,55,.45);
+  --bubble-me-bg:linear-gradient(135deg,#c9971c 0%,#e9c766 52%,#d4af37 100%);
+  --bubble-me-ink:#241a02; --bubble-me-meta:rgba(36,26,2,.74);
+  --tick-read:#6e4f00; --tick-unread:rgba(36,26,2,.48);
+  --avatar-ring:#d4af37; --badge:#d4af37; --badge-ink:#241a02;
+  --tab-bg:#0a0805; --tab-ink:#97855c; --tab-active:#f1d27a; --tab-active-bg:rgba(212,175,55,.16);
+  --pattern:rgba(212,175,55,.13);
+}
 html[data-theme="gold"][data-mode="light"]{
-  --bg:#f3ead9; --panel:#fffdf7; --panel2:#faf3e3; --ink:#2b2110; --muted:#857252;
-  --line:#e7dcc3; --brand:#b8860b; --brand2:#d4a017; --brand-ink:#fff8e6;
-  --header:#3a2c10; --header-ink:#f7e8c3; --chat-bg:#efe6d2;
-  --bubble-me:#f7e3ac; --bubble-them:#ffffff; --tick:#53bdeb;
-  --input:#ffffff; --hover:#f6edd8; --badge:#c0392b; --shadow:0 10px 34px rgba(90,64,10,.20);
+  --bg:#f3ead2; --panel:#fffaf0; --panel2:#f6ecd4; --ink:#2b2110; --muted:#857252;
+  --line:#e3d3ab; --chat-bg:#efe3c6;
+  --bubble-them:#fffdf7; --bubble-them-border:rgba(184,134,11,.45);
+  --input:#fffdf7; --hover:#f6edd8; --shadow:0 10px 34px rgba(90,64,10,.22);
 }
 html[data-theme="gold"][data-mode="dark"]{
-  --bg:#14100a; --panel:#1f1a12; --panel2:#282014; --ink:#f3e9d2; --muted:#b3a07c;
-  --line:#3a2f1c; --brand:#d4a017; --brand2:#e8bc3a; --brand-ink:#241a05;
-  --header:#241b0c; --header-ink:#f7e8c3; --chat-bg:#171209;
-  --bubble-me:#5c4712; --bubble-them:#2a2113; --tick:#53bdeb;
-  --input:#2a2113; --hover:#2c2314; --badge:#e05545; --shadow:0 10px 34px rgba(0,0,0,.55);
+  --bg:#060504; --panel:#0e0c09; --panel2:#1a160f; --ink:#f5ead0; --muted:#ab986e;
+  --line:#2e2617; --chat-bg:#070605;
+  --bubble-them:#171310; --bubble-them-border:rgba(212,175,55,.38);
+  --input:#171310; --hover:#1d1810; --shadow:0 10px 34px rgba(0,0,0,.65);
 }
 /* ---- green theme ---- */
+html[data-theme="green"]{
+  --brand-grad:linear-gradient(145deg,var(--brand2),var(--brand));
+  --gold-text:none; --header-line:transparent;
+  --bubble-me-bg:var(--bubble-me); --bubble-me-meta:var(--muted);
+  --tick-read:#53bdeb; --tick-unread:var(--muted);
+  --bubble-them-border:transparent; --badge-ink:#fff;
+  --tab-active:var(--brand); --tab-active-bg:rgba(0,168,132,.14);
+  --pattern:var(--line);
+}
 html[data-theme="green"][data-mode="light"]{
   --bg:#e9edea; --panel:#ffffff; --panel2:#f0f2f5; --ink:#111b21; --muted:#667781;
   --line:#e2e6e4; --brand:#00a884; --brand2:#008069; --brand-ink:#ffffff;
   --header:#008069; --header-ink:#ffffff; --chat-bg:#efeae2;
-  --bubble-me:#d9fdd3; --bubble-them:#ffffff; --tick:#53bdeb;
+  --bubble-me:#d9fdd3; --bubble-them:#ffffff; --bubble-me-ink:#111b21;
   --input:#ffffff; --hover:#f5f6f6; --badge:#25d366; --shadow:0 10px 34px rgba(17,27,33,.18);
+  --avatar-ring:#c9d4ce; --tab-bg:#ffffff; --tab-ink:#667781;
 }
 html[data-theme="green"][data-mode="dark"]{
   --bg:#0b141a; --panel:#111b21; --panel2:#202c33; --ink:#e9edef; --muted:#8696a0;
   --line:#222d34; --brand:#00a884; --brand2:#00c49a; --brand-ink:#06231b;
   --header:#202c33; --header-ink:#e9edef; --chat-bg:#0b141a;
-  --bubble-me:#005c4b; --bubble-them:#202c33; --tick:#53bdeb;
+  --bubble-me:#005c4b; --bubble-them:#202c33; --bubble-me-ink:#e9edef;
   --input:#2a3942; --hover:#202c33; --badge:#00a884; --shadow:0 10px 34px rgba(0,0,0,.55);
+  --avatar-ring:#2a3942; --tab-bg:#111b21; --tab-ink:#8696a0;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -51,15 +72,24 @@ body{
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:36px}
 input,textarea{font-family:inherit;color:var(--ink)}
 .hidden{display:none!important}
+::selection{background:var(--brand);color:var(--brand-ink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 ::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+::-webkit-scrollbar-thumb{background:var(--brand);border-radius:3px;opacity:.6}
+html[data-theme="gold"] .gold-text{
+  background:var(--gold-text);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
 
 /* ============ AUTH ============ */
 #auth{min-height:100dvh;display:flex;flex-direction:column}
-.auth-top{background:var(--header);color:var(--header-ink);padding:34px 20px 84px;text-align:center}
+.auth-top{
+  background:var(--header);color:var(--header-ink);padding:34px 20px 84px;text-align:center;
+  border-bottom:1px solid var(--header-line);
+}
 .logo-badge{
   width:78px;height:78px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--brand-ink);
+  background:var(--brand-grad);color:var(--brand-ink);
   font-size:40px;font-weight:800;box-shadow:var(--shadow);position:relative;
 }
 .logo-badge::after{content:"";position:absolute;bottom:-7px;inset-inline-start:18px;width:16px;height:16px;
@@ -68,11 +98,11 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .auth-top p{margin:7px 0 0;opacity:.85;font-size:14.5px}
 .auth-card{
   width:min(430px,calc(100% - 32px));margin:-58px auto 28px;background:var(--panel);
-  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 22px 26px;
+  border:1px solid var(--header-line);border-radius:18px;box-shadow:var(--shadow);padding:22px 22px 26px;
 }
 .tabs{display:flex;background:var(--panel2);border-radius:12px;padding:4px;margin-bottom:20px}
 .tabs button{flex:1;padding:10px;border-radius:9px;font-size:15.5px;font-weight:700;color:var(--muted)}
-.tabs button.on{background:var(--brand);color:var(--brand-ink)}
+.tabs button.on{background:var(--brand-grad);color:var(--brand-ink)}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .field input{
@@ -83,7 +113,7 @@ input,textarea{font-family:inherit;color:var(--ink)}
 .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
 .btn-main{
   width:100%;padding:14px;font-size:16.5px;font-weight:800;border-radius:12px;margin-top:6px;
-  background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--brand-ink);
+  background:var(--brand-grad);color:var(--brand-ink);
 }
 .btn-main:disabled{opacity:.55;cursor:wait}
 .auth-err{
@@ -97,109 +127,197 @@ html[data-mode="dark"] .auth-err{background:#3a1712;color:#f2a79c;border-color:#
 #app{height:100dvh;display:flex;overflow:hidden}
 #sidebar{
   width:100%;max-width:420px;display:flex;flex-direction:column;background:var(--panel);
-  border-inline-end:1px solid var(--line);flex-shrink:0;
+  border-inline-end:1px solid var(--line);flex-shrink:0;min-height:0;
 }
 .side-head{
-  background:var(--header);color:var(--header-ink);padding:12px 14px;
-  display:flex;align-items:center;gap:10px;
+  background:var(--header);color:var(--header-ink);padding:14px 16px 10px;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;position:relative;
 }
-.side-head .me{flex:1;min-width:0}
-.side-head .me .nm{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-head .me .un{font-size:12.5px;opacity:.8;direction:ltr;text-align:right}
+.brand-title{flex:1;min-width:0;font-size:21px;font-weight:800;letter-spacing:1.6px;white-space:nowrap}
+.head-actions{display:flex;align-items:center;gap:2px}
 .icon-btn{
-  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;
   color:inherit;flex-shrink:0;
 }
-.icon-btn:hover{background:rgba(127,127,127,.22)}
-.search-wrap{padding:10px 12px;background:var(--panel)}
-.search-wrap input{
-  width:100%;padding:11px 14px;font-size:15px;border:0;border-radius:11px;
-  background:var(--panel2);outline:none;
+.icon-btn svg{width:24px;height:24px;display:block}
+.icon-btn:hover{background:rgba(212,175,55,.16)}
+/* header dropdown menu */
+.head-menu{
+  position:absolute;top:calc(100% - 4px);inset-inline-end:10px;z-index:40;min-width:210px;
+  background:var(--panel2);border:1px solid var(--header-line);border-radius:14px;
+  box-shadow:var(--shadow);padding:6px;overflow:hidden;
 }
+.head-menu button{
+  display:flex;width:100%;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;
+  font-size:15px;font-weight:700;color:var(--ink);text-align:right;
+}
+.head-menu button:hover{background:var(--hover)}
+.head-menu button svg{width:20px;height:20px;color:var(--brand);flex-shrink:0}
+.head-menu .danger{color:#e0655a}
+/* views + bottom tab bar */
+#views{flex:1;display:flex;min-height:0}
+.view{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0}
+#tabbar{
+  display:flex;background:var(--tab-bg);border-top:1px solid var(--line);flex-shrink:0;
+  padding:7px 8px calc(7px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.tab-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:5px 2px 3px;color:var(--tab-ink);font-size:12.5px;font-weight:700;position:relative;
+}
+.tab-btn .tab-ic{
+  position:relative;display:grid;place-items:center;width:58px;height:32px;border-radius:17px;
+  transition:background .18s,color .18s;
+}
+.tab-btn .tab-ic svg{width:24px;height:24px;display:block}
+.tab-btn.on{color:var(--tab-active)}
+.tab-btn.on .tab-ic{background:var(--brand-grad);color:var(--brand-ink)}
+html[data-theme="green"] .tab-btn.on .tab-ic{background:var(--tab-active-bg);color:var(--tab-active)}
+.tab-badge{
+  position:absolute;top:-4px;inset-inline-end:2px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:10px;background:var(--badge);color:var(--badge-ink);
+  font-size:11.5px;font-weight:800;display:grid;place-items:center;
+  border:2px solid var(--tab-bg);
+}
+.tab-btn.on .tab-badge{border-color:var(--brand)}
+/* rounded search pill */
+.search-wrap{padding:10px 14px 6px;background:var(--panel);position:relative;flex-shrink:0}
+.search-wrap .search-ic{
+  position:absolute;inset-inline-start:30px;top:50%;transform:translateY(-42%);
+  width:21px;height:21px;color:var(--muted);pointer-events:none;
+}
+.search-wrap input{
+  width:100%;padding:13px 16px;padding-inline-start:48px;font-size:15.5px;border:0;
+  border-radius:999px;background:var(--panel2);outline:none;color:var(--ink);
+}
+.search-wrap input::placeholder{color:var(--muted)}
 .search-wrap input:focus{box-shadow:inset 0 0 0 1.5px var(--brand)}
-.list{flex:1;overflow-y:auto}
+/* filter chips */
+.chips{display:flex;gap:8px;padding:8px 14px 10px;flex-shrink:0;flex-wrap:wrap}
+.chip{
+  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);
+  border:1px solid var(--line);background:transparent;min-height:38px;
+}
+.chip.on{background:var(--brand-grad);color:var(--brand-ink);border-color:transparent}
+.chip .chip-count{font-weight:800}
+.list{flex:1;overflow-y:auto;min-height:0;padding-bottom:8px}
 .row{
-  display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;width:100%;
-  text-align:right;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:13px;padding:10px 16px;cursor:pointer;width:100%;
+  text-align:right;
 }
 .row:hover{background:var(--hover)}
 .avatar{
-  width:50px;height:50px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
   color:#fff;font-size:21px;font-weight:800;position:relative;
+  box-shadow:0 0 0 2px var(--avatar-ring);
+}
+html[data-theme="gold"] .avatar{
+  background:linear-gradient(145deg,#2a2110,#14100a)!important;color:#f1d27a;
 }
 .avatar.sm{width:42px;height:42px;font-size:17px}
 .avatar .dot{
-  position:absolute;bottom:1px;inset-inline-end:1px;width:13px;height:13px;border-radius:50%;
-  background:#25d366;border:2.5px solid var(--panel);
+  position:absolute;bottom:0;inset-inline-end:0;width:14px;height:14px;border-radius:50%;
+  background:#25d366;border:2.5px solid var(--panel);z-index:1;
 }
+.avatar.status-ring{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--avatar-ring)}
 .row-main{flex:1;min-width:0}
-.row-top{display:flex;align-items:baseline;gap:8px}
-.row-name{font-weight:700;font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row-time{font-size:12px;color:var(--muted);flex-shrink:0}
-.row-time.unread{color:var(--brand);font-weight:800}
-.row-sub{display:flex;align-items:center;gap:8px;margin-top:2px}
-.row-last{flex:1;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-name{font-weight:700;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-last{
+  font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;
+}
 .row-last.unread{color:var(--ink);font-weight:700}
+.row-last .ticks-preview{color:var(--muted);font-weight:700;letter-spacing:-2px;margin-inline-end:5px}
+.row-last .ticks-preview.read{color:var(--brand)}
+.row-side{
+  display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;min-width:44px;
+}
+.row-time{font-size:12px;color:var(--muted);white-space:nowrap}
+.row-time.unread{color:var(--brand);font-weight:800}
 .badge{
-  min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:var(--badge);color:#fff;
+  min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--badge);color:var(--badge-ink);
   font-size:12px;font-weight:800;display:grid;place-items:center;flex-shrink:0;
 }
-.empty{padding:44px 28px;text-align:center;color:var(--muted);line-height:1.8;font-size:15px}
-.empty .big{font-size:44px;margin-bottom:8px}
-.section-label{padding:14px 16px 6px;font-size:13px;font-weight:800;color:var(--brand)}
-.fab{
-  position:absolute;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  inset-inline-end:20px;width:58px;height:58px;border-radius:50%;z-index:5;
-  background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--brand-ink);
-  font-size:25px;box-shadow:var(--shadow);display:grid;place-items:center;
+.fav-btn{
+  width:30px;height:26px;display:grid;place-items:center;color:var(--muted);border-radius:8px;min-height:26px;
 }
+.fav-btn svg{width:17px;height:17px;display:block}
+.fav-btn.on{color:var(--brand)}
+.fav-btn.on svg{fill:currentColor}
+.call-btn{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  background:var(--tab-active-bg);color:var(--brand);border:1px solid var(--header-line);
+}
+.call-btn svg{width:21px;height:21px;display:block}
+.call-btn:hover{background:var(--brand-grad);color:var(--brand-ink)}
+.empty{padding:44px 28px;text-align:center;color:var(--muted);line-height:1.8;font-size:15px}
+.empty .big{font-size:40px;margin-bottom:8px;color:var(--brand)}
+.section-label{padding:16px 16px 6px;font-size:13.5px;font-weight:800;color:var(--brand)}
+.fab{
+  position:absolute;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline-end:18px;width:60px;height:60px;border-radius:19px;z-index:5;
+  background:var(--brand-grad);color:var(--brand-ink);
+  box-shadow:var(--shadow);display:grid;place-items:center;
+}
+.fab svg{width:28px;height:28px;display:block}
 #sidebar-wrap{position:relative;display:flex;flex:1;min-width:0}
 #sidebar{flex:1}
 
 /* ============ CONVERSATION ============ */
 #conv{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--chat-bg)}
 #conv-empty{flex:1;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}
-#conv-empty .big{font-size:64px;margin-bottom:10px}
+#conv-empty .big{
+  width:92px;height:92px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid var(--avatar-ring);color:var(--brand);font-size:42px;font-weight:800;
+  background:var(--panel);
+}
 #conv-empty h2{margin:0 0 6px;color:var(--ink);letter-spacing:2px}
 .conv-head{
   background:var(--header);color:var(--header-ink);padding:9px 12px;
-  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  display:flex;align-items:center;gap:11px;flex-shrink:0;
+  border-bottom:1px solid var(--header-line);
 }
 .conv-head .who{flex:1;min-width:0;cursor:default}
 .conv-head .who .nm{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="gold"] .conv-head .who .nm{color:#f5ead0}
 .conv-head .who .st{font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #back-btn{display:none}
 #msgs{
   flex:1;overflow-y:auto;padding:16px 14px 10px;
-  background-image:radial-gradient(var(--line) 1px,transparent 1px);
+  background-image:radial-gradient(var(--pattern) 1px,transparent 1.4px);
   background-size:22px 22px;
 }
 .day-chip{
   width:fit-content;margin:12px auto;padding:5px 14px;border-radius:9px;font-size:12.5px;
-  background:var(--panel);color:var(--muted);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:700;
+  background:var(--panel2);color:var(--brand);border:1px solid var(--header-line);font-weight:700;
 }
 .bubble-row{display:flex;margin:3px 0}
 .bubble-row.me{justify-content:flex-start}
 .bubble-row.them{justify-content:flex-end}
 .bubble{
   max-width:min(76%,520px);padding:8px 11px 6px;border-radius:12px;font-size:15.5px;line-height:1.55;
-  box-shadow:0 1px 1.5px rgba(0,0,0,.14);word-break:break-word;white-space:pre-wrap;position:relative;
+  box-shadow:0 1px 1.5px rgba(0,0,0,.25);word-break:break-word;white-space:pre-wrap;position:relative;
 }
-.me .bubble{background:var(--bubble-me);border-start-start-radius:3px}
-.them .bubble{background:var(--bubble-them);border-start-end-radius:3px}
+.me .bubble{
+  background:var(--bubble-me-bg);color:var(--bubble-me-ink);border-start-start-radius:3px;
+}
+.them .bubble{
+  background:var(--bubble-them);color:var(--ink);
+  border:1px solid var(--bubble-them-border);border-start-end-radius:3px;
+}
 .bubble .meta{
   float:left;margin:8px 8px 0 0;font-size:11px;color:var(--muted);
   display:inline-flex;gap:4px;align-items:center;direction:ltr;
 }
-.ticks{font-size:12px;letter-spacing:-3px;color:var(--muted);font-weight:700}
-.ticks.read{color:var(--tick)}
+.me .bubble .meta{color:var(--bubble-me-meta)}
+.ticks{font-size:12.5px;letter-spacing:-3px;color:var(--tick-unread);font-weight:800}
+.ticks.read{color:var(--tick-read)}
 .composer{
   display:flex;align-items:flex-end;gap:8px;padding:9px 10px;flex-shrink:0;
   padding-bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
 }
 .composer .box{
   flex:1;display:flex;align-items:flex-end;background:var(--input);border-radius:24px;
-  padding:4px 6px;box-shadow:0 1px 2px rgba(0,0,0,.12);
+  padding:4px 6px;border:1px solid var(--header-line);
 }
 #msg-input{
   flex:1;border:0;outline:none;background:none;resize:none;font-size:16px;line-height:1.45;
@@ -208,8 +326,8 @@ html[data-mode="dark"] .auth-err{background:#3a1712;color:#f2a79c;border-color:#
 .emoji-btn{width:40px;height:40px;font-size:22px;border-radius:50%;flex-shrink:0}
 #send-btn{
   width:48px;height:48px;border-radius:50%;flex-shrink:0;font-size:20px;display:grid;place-items:center;
-  background:linear-gradient(145deg,var(--brand2),var(--brand));color:var(--brand-ink);
-  box-shadow:0 2px 6px rgba(0,0,0,.22);
+  background:var(--brand-grad);color:var(--brand-ink);
+  box-shadow:0 2px 8px rgba(0,0,0,.35);
 }
 #send-btn svg{transform:scaleX(-1)}
 #emoji-panel{
@@ -229,18 +347,23 @@ html[data-mode="dark"] .auth-err{background:#3a1712;color:#f2a79c;border-color:#
 .sheet-head{
   background:var(--header);color:var(--header-ink);padding:12px 14px;
   display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;
+  border-bottom:1px solid var(--header-line);
 }
-.sheet-body{flex:1;overflow-y:auto;padding:20px 18px 40px;max-width:560px;width:100%;margin:0 auto}
+.sheet-body{flex:1;overflow-y:auto;padding:20px 18px 40px;max-width:560px;width:100%;margin:0 auto;min-height:0}
+.settings-bar{
+  display:flex;align-items:center;gap:8px;padding:12px 14px 4px;flex-shrink:0;
+  font-weight:800;font-size:18px;color:var(--brand);
+}
 .profile-hero{text-align:center;margin-bottom:22px}
-.profile-hero .avatar{width:88px;height:88px;font-size:38px;margin:0 auto 10px}
+.profile-hero .avatar{width:88px;height:88px;font-size:38px;margin:0 auto 10px;box-shadow:0 0 0 3px var(--avatar-ring)}
 .profile-hero .nm{font-size:21px;font-weight:800}
 .profile-hero .un{color:var(--muted);direction:ltr;font-size:14px;margin-top:2px}
 .profile-hero .ph{color:var(--muted);direction:ltr;font-size:14px;margin-top:2px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card{background:var(--panel2);border:1px solid var(--header-line);border-radius:16px;padding:18px;margin-bottom:16px}
 .card h3{margin:0 0 14px;font-size:15px;color:var(--brand)}
 .seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;padding:11px 6px;border-radius:9px;font-size:14.5px;font-weight:700;color:var(--muted)}
-.seg button.on{background:var(--brand);color:var(--brand-ink)}
+.seg button.on{background:var(--brand-grad);color:var(--brand-ink)}
 .seg-label{font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 0 7px}
 .seg-label:first-of-type{margin-top:0}
 .btn-ghost{
@@ -252,7 +375,7 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
 #toast{
   position:fixed;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   inset-inline:0;margin-inline:auto;width:fit-content;max-width:calc(100% - 40px);z-index:60;
-  background:#222;color:#fff;padding:12px 20px;border-radius:12px;font-size:14.5px;
+  background:#171106;color:#f5ead0;border:1px solid var(--header-line);padding:12px 20px;border-radius:12px;font-size:14.5px;
   box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;text-align:center;
 }
 #toast.show{opacity:1}
@@ -281,7 +404,7 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
 <section id="auth" class="hidden">
   <div class="auth-top">
     <div class="logo-badge">B</div>
-    <h1>BECKHAM CHAT</h1>
+    <h1 class="gold-text">BECKHAM CHAT</h1>
     <p>كلّم صحابك في أي وقت، من أي مكان</p>
   </div>
   <div class="auth-card">
@@ -322,27 +445,122 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
   <div id="sidebar-wrap">
     <aside id="sidebar">
       <div class="side-head">
-        <div class="avatar sm" id="my-avatar">؟</div>
-        <div class="me">
-          <div class="nm" id="my-name">…</div>
-          <div class="un" id="my-username"></div>
+        <div class="brand-title gold-text">BECKHAM CHAT</div>
+        <div class="head-actions">
+          <button class="icon-btn" id="btn-camera" type="button" title="الكاميرا" aria-label="الكاميرا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+          <button class="icon-btn" id="btn-menu" type="button" title="القائمة" aria-label="القائمة" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
         </div>
-        <button class="icon-btn" id="btn-new" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">✎</button>
-        <button class="icon-btn" id="btn-settings" type="button" title="الإعدادات" aria-label="الإعدادات">⚙</button>
+        <div class="head-menu hidden" id="head-menu" role="menu">
+          <button type="button" id="menu-new" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span>محادثة جديدة</span></button>
+          <button type="button" id="menu-settings" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span>الإعدادات</span></button>
+          <button type="button" id="menu-logout" class="danger" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>تسجيل الخروج</span></button>
+        </div>
       </div>
-      <div class="search-wrap">
-        <input id="chat-search" type="search" placeholder="ابحث في المحادثات…" aria-label="ابحث في المحادثات">
+
+      <div id="views">
+        <!-- الدردشات -->
+        <div class="view" id="view-chats">
+          <div class="search-wrap">
+            <span class="search-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
+            <input id="chat-search" type="search" placeholder="ابحث" aria-label="ابحث في المحادثات">
+          </div>
+          <div class="chips" id="chat-chips" role="tablist" aria-label="فلترة المحادثات">
+            <button type="button" class="chip on" data-filter="all">الكل</button>
+            <button type="button" class="chip" data-filter="unread">غير مقروءة <span class="chip-count" id="chip-unread-count"></span></button>
+            <button type="button" class="chip" data-filter="fav">المفضلة</button>
+          </div>
+          <div class="list" id="chat-list"><div class="spinner"></div></div>
+        </div>
+
+        <!-- التحديثات: الحالة والمتصلون -->
+        <div class="view hidden" id="view-updates">
+          <div class="list" id="status-list"></div>
+        </div>
+
+        <!-- المجتمعات: كل المستخدمين -->
+        <div class="view hidden" id="view-communities">
+          <div class="search-wrap">
+            <span class="search-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
+            <input id="comm-search" type="search" placeholder="ابحث" aria-label="ابحث عن مستخدم">
+          </div>
+          <div class="list" id="communities-list"></div>
+        </div>
+
+        <!-- المكالمات: الأصدقاء لبدء محادثة -->
+        <div class="view hidden" id="view-calls">
+          <div class="list" id="calls-list"></div>
+        </div>
+
+        <!-- الإعدادات -->
+        <div class="view hidden" id="view-settings">
+          <div class="settings-bar">
+            <button class="icon-btn" id="settings-back" type="button" aria-label="رجوع">→</button>
+            <span>الإعدادات</span>
+          </div>
+          <div class="sheet-body">
+            <div class="profile-hero">
+              <div class="avatar" id="set-avatar">؟</div>
+              <div class="nm" id="set-name"></div>
+              <div class="un" id="set-username"></div>
+              <div class="ph hidden" id="set-phone"></div>
+            </div>
+            <div class="card">
+              <h3>الملف الشخصي</h3>
+              <div class="field">
+                <label for="set-display-name">الاسم</label>
+                <input id="set-display-name" type="text" maxlength="40">
+              </div>
+              <div class="field">
+                <label for="set-about">الحالة</label>
+                <input id="set-about" type="text" maxlength="80" placeholder="اكتب حالتك…">
+              </div>
+              <button class="btn-main" id="btn-save-profile" type="button">حفظ</button>
+            </div>
+            <div class="card">
+              <h3>المظهر</h3>
+              <div class="seg-label">الثيم</div>
+              <div class="seg" id="seg-theme">
+                <button type="button" data-v="gold">ذهبي</button>
+                <button type="button" data-v="green">أخضر</button>
+              </div>
+              <div class="seg-label">الوضع</div>
+              <div class="seg" id="seg-mode">
+                <button type="button" data-v="light">نهاري</button>
+                <button type="button" data-v="dark">ليلي</button>
+              </div>
+            </div>
+            <button class="btn-ghost btn-danger" id="btn-logout" type="button">تسجيل الخروج</button>
+          </div>
+        </div>
       </div>
-      <div class="list" id="chat-list"><div class="spinner"></div></div>
+
+      <nav id="tabbar" aria-label="التبويبات">
+        <button type="button" class="tab-btn on" data-tab="chats">
+          <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="8.5" y1="10" x2="15.5" y2="10"/><line x1="8.5" y1="13.5" x2="13" y2="13.5"/></svg><span class="tab-badge hidden" id="tab-unread-badge"></span></span>
+          <span>الدردشات</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="updates">
+          <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="4.5 3.2"/><circle cx="12" cy="12" r="3.4"/></svg></span>
+          <span>التحديثات</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="communities">
+          <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <span>المجتمعات</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="calls">
+          <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <span>المكالمات</span>
+        </button>
+      </nav>
     </aside>
-    <button class="fab" id="fab-new" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">💬</button>
+    <button class="fab" id="fab-new" type="button" title="محادثة جديدة" aria-label="محادثة جديدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg></button>
   </div>
 
   <section id="conv">
     <div id="conv-empty">
       <div>
-        <div class="big">💬</div>
-        <h2>BECKHAM CHAT</h2>
+        <div class="big">B</div>
+        <h2 class="gold-text">BECKHAM CHAT</h2>
         <p>اختار محادثة من القائمة، أو ابدأ محادثة جديدة مع حد من صحابك.</p>
       </div>
     </div>
@@ -377,51 +595,10 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
     <span>محادثة جديدة</span>
   </div>
   <div class="search-wrap" style="max-width:560px;width:100%;margin:0 auto">
+    <span class="search-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
     <input id="user-search" type="search" placeholder="ابحث برقم الموبايل أو اسم المستخدم أو الاسم…" aria-label="ابحث عن مستخدم">
   </div>
   <div class="list" id="user-list" style="max-width:560px;width:100%;margin:0 auto"></div>
-</section>
-
-<!-- ================= SETTINGS ================= -->
-<section id="sheet-settings" class="sheet hidden">
-  <div class="sheet-head">
-    <button class="icon-btn" data-close="sheet-settings" type="button" aria-label="رجوع">→</button>
-    <span>الإعدادات</span>
-  </div>
-  <div class="sheet-body">
-    <div class="profile-hero">
-      <div class="avatar" id="set-avatar">؟</div>
-      <div class="nm" id="set-name"></div>
-      <div class="un" id="set-username"></div>
-      <div class="ph hidden" id="set-phone"></div>
-    </div>
-    <div class="card">
-      <h3>الملف الشخصي</h3>
-      <div class="field">
-        <label for="set-display-name">الاسم</label>
-        <input id="set-display-name" type="text" maxlength="40">
-      </div>
-      <div class="field">
-        <label for="set-about">الحالة</label>
-        <input id="set-about" type="text" maxlength="80" placeholder="اكتب حالتك…">
-      </div>
-      <button class="btn-main" id="btn-save-profile" type="button">حفظ</button>
-    </div>
-    <div class="card">
-      <h3>المظهر</h3>
-      <div class="seg-label">الثيم</div>
-      <div class="seg" id="seg-theme">
-        <button type="button" data-v="gold">ذهبي ✨</button>
-        <button type="button" data-v="green">أخضر 💚</button>
-      </div>
-      <div class="seg-label">الوضع</div>
-      <div class="seg" id="seg-mode">
-        <button type="button" data-v="light">نهاري ☀️</button>
-        <button type="button" data-v="dark">ليلي 🌙</button>
-      </div>
-    </div>
-    <button class="btn-ghost btn-danger" id="btn-logout" type="button">تسجيل الخروج</button>
-  </div>
 </section>
 
 <div id="toast" role="status"></div>
@@ -445,6 +622,9 @@ var authMode = "login";
 var pollTimer = null, presenceTimer = null;
 var lastMsgSignature = "";
 var sending = false;
+var activeTab = "chats";
+var chatFilter = "all";
+var favorites = {};   // peerId -> true
 
 /* ================= helpers ================= */
 function $(id){ return document.getElementById(id); }
@@ -523,19 +703,23 @@ function presenceText(p){
 function loadPrefs(){
   try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch(e){ return {}; }
 }
-function applyPrefs(){
+function effectivePrefs(){
   var p = loadPrefs();
-  var theme = p.theme === "green" ? "green" : "gold";
-  var mode = p.mode;
-  if (mode !== "light" && mode !== "dark"){
-    mode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  document.documentElement.setAttribute("data-theme", theme);
-  document.documentElement.setAttribute("data-mode", mode);
-  syncSeg("seg-theme", theme); syncSeg("seg-mode", mode);
+  if (p.v !== 2) return { theme: "gold", mode: "dark", v: 2 };
+  return {
+    theme: p.theme === "green" ? "green" : "gold",
+    mode: p.mode === "light" ? "light" : "dark",
+    v: 2
+  };
+}
+function applyPrefs(){
+  var p = effectivePrefs();
+  document.documentElement.setAttribute("data-theme", p.theme);
+  document.documentElement.setAttribute("data-mode", p.mode);
+  syncSeg("seg-theme", p.theme); syncSeg("seg-mode", p.mode);
 }
 function savePref(k, v){
-  var p = loadPrefs(); p[k] = v;
+  var p = effectivePrefs(); p[k] = v;
   try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch(e){}
   applyPrefs();
 }
@@ -855,8 +1039,12 @@ function logout(){
   if (token) rawFetch("/auth/v1/logout", { method: "POST", token: token }).catch(function(){});
   saveSession(null);
   me = null; profiles = {}; messages = []; activePeerId = null; lastMsgSignature = "";
+  favorites = {}; favLoadedFor = null; chatFilter = "all";
   $("conv").classList.remove("open");
-  closeSheet("sheet-settings"); closeSheet("sheet-new");
+  closeSheet("sheet-new");
+  closeHeadMenu();
+  switchTab("chats");
+  setChatFilter("all");
   showAuth();
   toast("تم تسجيل الخروج");
 }
@@ -882,6 +1070,9 @@ function refreshAll(force){
   return Promise.all([fetchProfiles(), fetchMessages()]).then(function(){
     renderMe();
     renderChatList();
+    renderStatus();
+    renderCommunities();
+    renderCalls();
     if (activePeerId) renderConversation(force);
     if (!$("sheet-new").classList.contains("hidden")) renderUserList();
   }).catch(function(){});
@@ -904,14 +1095,29 @@ function stopPolling(){
   pollTimer = presenceTimer = null;
 }
 
+/* ================= favorites ================= */
+function favKey(){ return "beckham-chat-favorites-" + (me ? me.id : ""); }
+var favLoadedFor = null;
+function loadFavorites(){
+  if (!me || favLoadedFor === me.id) return;
+  favLoadedFor = me.id;
+  favorites = {};
+  try {
+    var arr = JSON.parse(localStorage.getItem(favKey())) || [];
+    arr.forEach(function(id){ favorites[id] = true; });
+  } catch(e){}
+}
+function toggleFavorite(peerId){
+  if (favorites[peerId]) delete favorites[peerId];
+  else favorites[peerId] = true;
+  try { localStorage.setItem(favKey(), JSON.stringify(Object.keys(favorites))); } catch(e){}
+  renderChatList();
+}
+
 /* ================= rendering: chats ================= */
 function renderMe(){
   if (!me) return;
-  paintAvatar($("my-avatar"), me, false);
-  $("my-name").textContent = me.display_name || me.username;
-  $("my-username").textContent = me.phone && me.username !== me.phone
-    ? "@" + me.username + " • " + me.phone
-    : (me.phone || "@" + me.username);
+  loadFavorites();
 }
 function conversations(){
   var byPeer = {};
@@ -924,11 +1130,32 @@ function conversations(){
   return Object.keys(byPeer).map(function(k){ return byPeer[k]; })
     .sort(function(a, b){ return new Date(b.last.created_at) - new Date(a.last.created_at); });
 }
+var STAR_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+var PHONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 ' +
+  '19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11' +
+  'L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+
+function updateUnreadBadges(totalUnread){
+  var badge = $("tab-unread-badge");
+  badge.textContent = totalUnread > 99 ? "99+" : String(totalUnread);
+  badge.classList.toggle("hidden", !totalUnread);
+  $("chip-unread-count").textContent = totalUnread ? String(totalUnread) : "";
+}
 function renderChatList(){
   if (!me) return;
   var q = normalizeDigits($("chat-search").value.trim()).toLowerCase();
   var qDigits = q.replace(/[^\d]/g, "");
-  var convs = conversations().filter(function(c){
+  var all = conversations();
+  var totalUnread = 0;
+  all.forEach(function(c){ totalUnread += c.unread; });
+  updateUnreadBadges(totalUnread);
+  var convs = all.filter(function(c){
+    if (chatFilter === "unread" && !c.unread) return false;
+    if (chatFilter === "fav" && !favorites[c.peerId]) return false;
     if (!q) return true;
     var p = profiles[c.peerId];
     if (!p) return false;
@@ -938,74 +1165,212 @@ function renderChatList(){
   });
   var list = $("chat-list");
   if (!convs.length){
-    list.innerHTML = q
-      ? '<div class="empty"><div class="big">🔍</div>مفيش محادثات مطابقة لبحثك.</div>'
-      : '<div class="empty"><div class="big">💬</div>لسه مفيش محادثات.<br>دوس على زرار المحادثة الجديدة ودور على صحابك برقم الموبايل أو اسم المستخدم.</div>';
+    var msg;
+    if (q) msg = "مفيش محادثات مطابقة لبحثك.";
+    else if (chatFilter === "unread") msg = "مفيش رسايل غير مقروءة، كله تمام.";
+    else if (chatFilter === "fav") msg = "لسه مفيش محادثات مفضلة.<br>دوس على النجمة جنب أي محادثة عشان تضيفها هنا.";
+    else msg = "لسه مفيش محادثات.<br>دوس على الزرار الذهبي ودور على صحابك برقم الموبايل أو اسم المستخدم.";
+    list.innerHTML = '<div class="empty"><div class="big">✦</div>' + msg + '</div>';
     return;
   }
   list.innerHTML = "";
   convs.forEach(function(c){
     var p = profiles[c.peerId] || { display_name: "مستخدم", username: "" };
     var mine = c.last.sender === me.id;
-    var row = document.createElement("button");
-    row.type = "button"; row.className = "row";
+    var isFav = !!favorites[c.peerId];
+    var row = document.createElement("div");
+    row.className = "row";
+    row.setAttribute("role", "button");
+    row.setAttribute("tabindex", "0");
     row.innerHTML =
       '<div class="avatar"></div>' +
       '<div class="row-main">' +
-        '<div class="row-top"><span class="row-name"></span>' +
-        '<span class="row-time' + (c.unread ? " unread" : "") + '"></span></div>' +
-        '<div class="row-sub"><span class="row-last' + (c.unread ? " unread" : "") + '"></span>' +
+        '<div class="row-name"></div>' +
+        '<div class="row-last' + (c.unread ? " unread" : "") + '"></div>' +
+      '</div>' +
+      '<div class="row-side">' +
+        '<span class="row-time' + (c.unread ? " unread" : "") + '"></span>' +
         (c.unread ? '<span class="badge">' + c.unread + '</span>' : '') +
-        '</div></div>';
+        '<button type="button" class="fav-btn' + (isFav ? " on" : "") + '" aria-label="' +
+          (isFav ? "إزالة من المفضلة" : "إضافة للمفضلة") + '" title="المفضلة">' + STAR_SVG + '</button>' +
+      '</div>';
     paintAvatar(row.querySelector(".avatar"), p, true);
     row.querySelector(".row-name").textContent = p.display_name || p.username;
+    var lastEl = row.querySelector(".row-last");
+    if (mine){
+      var ticks = document.createElement("span");
+      ticks.className = "ticks-preview" + (c.last.seen ? " read" : "");
+      ticks.textContent = c.last.seen ? "✓✓" : "✓";
+      lastEl.appendChild(ticks);
+      lastEl.appendChild(document.createTextNode("أنت: " + c.last.body));
+    } else {
+      lastEl.textContent = c.last.body;
+    }
     row.querySelector(".row-time").textContent = fmtListTime(c.last.created_at);
-    row.querySelector(".row-last").textContent = (mine ? "أنت: " : "") + c.last.body;
+    row.querySelector(".fav-btn").addEventListener("click", function(ev){
+      ev.stopPropagation();
+      toggleFavorite(c.peerId);
+    });
     row.addEventListener("click", function(){ openConversation(c.peerId); });
+    row.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); openConversation(c.peerId); }
+    });
     list.appendChild(row);
   });
 }
 
-/* ================= rendering: users ================= */
+/* ================= rendering: users / updates / communities / calls ================= */
+function otherUsers(){
+  return Object.keys(profiles).map(function(k){ return profiles[k]; })
+    .filter(function(p){ return me && p.id !== me.id; });
+}
+function matchUser(p, q, qDigits){
+  if (!q) return true;
+  return (p.display_name || "").toLowerCase().indexOf(q) >= 0 ||
+         (p.username || "").toLowerCase().indexOf(q) >= 0 ||
+         (!!p.phone && qDigits.length >= 3 && p.phone.indexOf(qDigits) >= 0);
+}
+function userSub(p){
+  var sub = [];
+  if (p.username && p.username !== p.phone) sub.push("⁦@" + p.username + "⁩");
+  if (p.phone) sub.push("⁦" + p.phone + "⁩");
+  if (p.about) sub.push(p.about);
+  return sub.join(" • ");
+}
+function buildUserRow(p, subText, extraHtml, onClick, statusRing){
+  var row = document.createElement("div");
+  row.className = "row";
+  row.setAttribute("role", "button");
+  row.setAttribute("tabindex", "0");
+  row.innerHTML =
+    '<div class="avatar' + (statusRing ? " status-ring" : "") + '"></div>' +
+    '<div class="row-main">' +
+      '<div class="row-name"></div>' +
+      '<div class="row-last"></div>' +
+    '</div>' + (extraHtml || "");
+  paintAvatar(row.querySelector(".avatar"), p, true);
+  row.querySelector(".row-name").textContent = p.display_name || p.username;
+  row.querySelector(".row-last").textContent = subText;
+  row.addEventListener("click", onClick);
+  row.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); onClick(); }
+  });
+  return row;
+}
+function emptyHtml(msg){
+  return '<div class="empty"><div class="big">✦</div>' + msg + '</div>';
+}
 function renderUserList(){
   if (!me) return;
   var q = normalizeDigits($("user-search").value.trim()).toLowerCase();
   var qDigits = q.replace(/[^\d]/g, "");
-  var users = Object.keys(profiles).map(function(k){ return profiles[k]; })
-    .filter(function(p){ return p.id !== me.id; })
-    .filter(function(p){
-      if (!q) return true;
-      return (p.display_name || "").toLowerCase().indexOf(q) >= 0 ||
-             (p.username || "").toLowerCase().indexOf(q) >= 0 ||
-             (!!p.phone && qDigits.length >= 3 && p.phone.indexOf(qDigits) >= 0);
-    })
+  var users = otherUsers()
+    .filter(function(p){ return matchUser(p, q, qDigits); })
     .sort(function(a, b){ return (a.display_name || "").localeCompare(b.display_name || "", "ar"); });
   var list = $("user-list");
   if (!users.length){
-    list.innerHTML = '<div class="empty"><div class="big">👥</div>' +
-      (q ? "مفيش مستخدم بالبيانات دي. اتأكد من رقم الموبايل أو اسم المستخدم وحاول تاني."
-         : "لسه مفيش مستخدمين تانيين مسجلين.<br>ابعت لصحابك يسجلوا وهتلاقيهم هنا.") + '</div>';
+    list.innerHTML = emptyHtml(q
+      ? "مفيش مستخدم بالبيانات دي. اتأكد من رقم الموبايل أو اسم المستخدم وحاول تاني."
+      : "لسه مفيش مستخدمين تانيين مسجلين.<br>ابعت لصحابك يسجلوا وهتلاقيهم هنا.");
     return;
   }
   list.innerHTML = '<div class="section-label">كل المستخدمين (' + users.length + ')</div>';
   users.forEach(function(p){
-    var row = document.createElement("button");
-    row.type = "button"; row.className = "row";
-    row.innerHTML =
-      '<div class="avatar"></div>' +
-      '<div class="row-main">' +
-        '<div class="row-top"><span class="row-name"></span></div>' +
-        '<div class="row-sub"><span class="row-last"></span></div>' +
-      '</div>';
-    paintAvatar(row.querySelector(".avatar"), p, true);
-    row.querySelector(".row-name").textContent = p.display_name || p.username;
-    var sub = [];
-    if (p.username && p.username !== p.phone) sub.push("⁦@" + p.username + "⁩");
-    if (p.phone) sub.push("⁦" + p.phone + "⁩");
-    if (p.about) sub.push(p.about);
-    row.querySelector(".row-last").textContent = sub.join(" • ");
-    row.addEventListener("click", function(){
+    list.appendChild(buildUserRow(p, userSub(p), "", function(){
       closeSheet("sheet-new");
+      openConversation(p.id);
+    }));
+  });
+}
+function renderCommunities(){
+  if (!me) return;
+  var q = normalizeDigits($("comm-search").value.trim()).toLowerCase();
+  var qDigits = q.replace(/[^\d]/g, "");
+  var users = otherUsers()
+    .filter(function(p){ return matchUser(p, q, qDigits); })
+    .sort(function(a, b){
+      var d = (isOnline(b) ? 1 : 0) - (isOnline(a) ? 1 : 0);
+      return d || (a.display_name || "").localeCompare(b.display_name || "", "ar");
+    });
+  var list = $("communities-list");
+  if (!users.length){
+    list.innerHTML = emptyHtml(q
+      ? "مفيش مستخدم بالبيانات دي. اتأكد من رقم الموبايل أو اسم المستخدم وحاول تاني."
+      : "لسه مفيش مستخدمين تانيين مسجلين.<br>ابعت لصحابك يسجلوا وهتلاقيهم هنا.");
+    return;
+  }
+  list.innerHTML = '<div class="section-label">كل المستخدمين (' + users.length + ')</div>';
+  users.forEach(function(p){
+    var sub = isOnline(p) ? "متصل الآن" : userSub(p);
+    list.appendChild(buildUserRow(p, sub, "", function(){ openConversation(p.id); }));
+  });
+}
+function renderStatus(){
+  if (!me) return;
+  var list = $("status-list");
+  list.innerHTML = '<div class="section-label">حالتي</div>';
+  var myRow = buildUserRow(me, me.about || "دوس هنا عشان تكتب حالتك", "", function(){
+    openSettings();
+  }, true);
+  myRow.querySelector(".row-name").textContent = "حالتك";
+  list.appendChild(myRow);
+
+  var users = otherUsers();
+  var online = users.filter(isOnline)
+    .sort(function(a, b){ return (a.display_name || "").localeCompare(b.display_name || "", "ar"); });
+  var offline = users.filter(function(p){ return !isOnline(p); })
+    .sort(function(a, b){ return (a.display_name || "").localeCompare(b.display_name || "", "ar"); });
+
+  var head = document.createElement("div");
+  head.className = "section-label";
+  head.textContent = "المتصلون الآن (" + online.length + ")";
+  list.appendChild(head);
+  if (!online.length){
+    var none = document.createElement("div");
+    none.className = "empty";
+    none.style.padding = "18px 28px";
+    none.textContent = users.length
+      ? "مفيش حد متصل دلوقتي."
+      : "لسه مفيش مستخدمين تانيين مسجلين.";
+    list.appendChild(none);
+  }
+  online.forEach(function(p){
+    list.appendChild(buildUserRow(p, p.about || "متصل الآن", "", function(){
+      openConversation(p.id);
+    }, true));
+  });
+
+  if (offline.length){
+    var head2 = document.createElement("div");
+    head2.className = "section-label";
+    head2.textContent = "حالات الأصدقاء";
+    list.appendChild(head2);
+    offline.forEach(function(p){
+      var sub = p.about ? p.about + " • " + presenceText(p) : presenceText(p);
+      list.appendChild(buildUserRow(p, sub, "", function(){ openConversation(p.id); }, true));
+    });
+  }
+}
+function renderCalls(){
+  if (!me) return;
+  var users = otherUsers().sort(function(a, b){
+    var d = (isOnline(b) ? 1 : 0) - (isOnline(a) ? 1 : 0);
+    return d || (a.display_name || "").localeCompare(b.display_name || "", "ar");
+  });
+  var list = $("calls-list");
+  if (!users.length){
+    list.innerHTML = emptyHtml("لسه مفيش أصدقاء مسجلين.<br>ابعت لصحابك يسجلوا وهتلاقيهم هنا.");
+    return;
+  }
+  list.innerHTML = '<div class="section-label">الأصدقاء (' + users.length + ')</div>';
+  users.forEach(function(p){
+    var sub = presenceText(p) || userSub(p);
+    var row = buildUserRow(p, sub,
+      '<button type="button" class="call-btn" aria-label="بدء محادثة مع ' +
+        esc(p.display_name || p.username) + '" title="بدء محادثة">' + PHONE_SVG + '</button>',
+      function(){ openConversation(p.id); });
+    row.querySelector(".call-btn").addEventListener("click", function(ev){
+      ev.stopPropagation();
       openConversation(p.id);
     });
     list.appendChild(row);
@@ -1058,7 +1423,7 @@ function renderConversation(force){
   var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 140;
   box.innerHTML = "";
   if (!msgs.length){
-    box.innerHTML = '<div class="empty"><div class="big">👋</div>ابدأ الكلام مع ' +
+    box.innerHTML = '<div class="empty"><div class="big">✦</div>ابدأ الكلام مع ' +
       esc(p.display_name || p.username) + ' — ابعت أول رسالة.</div>';
     return;
   }
@@ -1137,7 +1502,7 @@ function autoGrow(el){
 /* ================= sheets / settings ================= */
 function openSheet(id){ $(id).classList.remove("hidden"); }
 function closeSheet(id){ $(id).classList.add("hidden"); }
-function openSettings(){
+function populateSettings(){
   if (!me) return;
   paintAvatar($("set-avatar"), me, false);
   $("set-name").textContent = me.display_name || me.username;
@@ -1148,7 +1513,36 @@ function openSettings(){
   $("set-display-name").value = me.display_name || "";
   $("set-about").value = me.about || "";
   applyPrefs();
-  openSheet("sheet-settings");
+}
+function openSettings(){
+  if (!me) return;
+  populateSettings();
+  switchTab("settings");
+}
+function switchTab(tab){
+  activeTab = tab;
+  ["chats","updates","communities","calls","settings"].forEach(function(t){
+    $("view-" + t).classList.toggle("hidden", t !== tab);
+  });
+  var btns = document.querySelectorAll("#tabbar .tab-btn");
+  for (var i = 0; i < btns.length; i++)
+    btns[i].classList.toggle("on", btns[i].getAttribute("data-tab") === tab);
+  $("fab-new").classList.toggle("hidden", tab !== "chats");
+  if (tab === "updates") renderStatus();
+  if (tab === "communities") renderCommunities();
+  if (tab === "calls") renderCalls();
+  if (tab === "chats") renderChatList();
+}
+function setChatFilter(f){
+  chatFilter = f;
+  var chips = document.querySelectorAll("#chat-chips .chip");
+  for (var i = 0; i < chips.length; i++)
+    chips[i].classList.toggle("on", chips[i].getAttribute("data-filter") === f);
+  renderChatList();
+}
+function closeHeadMenu(){
+  $("head-menu").classList.add("hidden");
+  $("btn-menu").setAttribute("aria-expanded", "false");
 }
 function saveProfile(){
   var name = $("set-display-name").value.trim();
@@ -1167,7 +1561,7 @@ function saveProfile(){
     } else {
       me.display_name = name; me.about = about;
     }
-    renderMe(); renderChatList(); openSettings();
+    renderMe(); renderChatList(); renderStatus(); populateSettings();
     toast("اتحفظ ✅");
   }).catch(function(){
     btn.disabled = false; btn.textContent = "حفظ";
@@ -1186,18 +1580,49 @@ function init(){
 
   $("chat-search").addEventListener("input", renderChatList);
   $("user-search").addEventListener("input", renderUserList);
+  $("comm-search").addEventListener("input", renderCommunities);
 
   var openNew = function(){
+    closeHeadMenu();
     $("user-search").value = "";
     openSheet("sheet-new");
     renderUserList();
     refreshAll(false);
   };
-  $("btn-new").addEventListener("click", openNew);
   $("fab-new").addEventListener("click", openNew);
-  $("btn-settings").addEventListener("click", openSettings);
+  $("menu-new").addEventListener("click", openNew);
+  $("menu-settings").addEventListener("click", function(){ closeHeadMenu(); openSettings(); });
+  $("menu-logout").addEventListener("click", logout);
+  $("settings-back").addEventListener("click", function(){ switchTab("chats"); });
   $("btn-save-profile").addEventListener("click", saveProfile);
   $("btn-logout").addEventListener("click", logout);
+  $("btn-camera").addEventListener("click", function(){
+    toast("الكاميرا مش متاحة في النسخة دي");
+  });
+  $("btn-menu").addEventListener("click", function(ev){
+    ev.stopPropagation();
+    var menu = $("head-menu");
+    var willOpen = menu.classList.contains("hidden");
+    menu.classList.toggle("hidden", !willOpen);
+    $("btn-menu").setAttribute("aria-expanded", willOpen ? "true" : "false");
+  });
+  document.addEventListener("click", function(ev){
+    if (!$("head-menu").classList.contains("hidden") &&
+        !$("head-menu").contains(ev.target)) closeHeadMenu();
+  });
+
+  var tabBtns = document.querySelectorAll("#tabbar .tab-btn");
+  for (var t = 0; t < tabBtns.length; t++){
+    (function(btn){
+      btn.addEventListener("click", function(){ switchTab(btn.getAttribute("data-tab")); });
+    })(tabBtns[t]);
+  }
+  var chipBtns = document.querySelectorAll("#chat-chips .chip");
+  for (var c = 0; c < chipBtns.length; c++){
+    (function(btn){
+      btn.addEventListener("click", function(){ setChatFilter(btn.getAttribute("data-filter")); });
+    })(chipBtns[c]);
+  }
 
   var closers = document.querySelectorAll("[data-close]");
   for (var i = 0; i < closers.length; i++){
