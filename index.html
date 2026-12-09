@@ -235,6 +235,7 @@ html[data-mode="dark"] .auth-err{background:#3a1712;color:#f2a79c;border-color:#
 .profile-hero .avatar{width:88px;height:88px;font-size:38px;margin:0 auto 10px}
 .profile-hero .nm{font-size:21px;font-weight:800}
 .profile-hero .un{color:var(--muted);direction:ltr;font-size:14px;margin-top:2px}
+.profile-hero .ph{color:var(--muted);direction:ltr;font-size:14px;margin-top:2px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
 .card h3{margin:0 0 14px;font-size:15px;color:var(--brand)}
 .seg{display:flex;background:var(--panel2);border-radius:12px;padding:4px;gap:4px}
@@ -294,11 +295,17 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
         <label for="in-name">الاسم</label>
         <input id="in-name" type="text" placeholder="اسمك اللي هيظهر لصحابك" autocomplete="name" maxlength="40">
       </div>
+      <div class="field hidden" id="f-phone">
+        <label for="in-phone">رقم الموبايل</label>
+        <input id="in-phone" type="tel" placeholder="01xxxxxxxxx" autocomplete="tel"
+               inputmode="tel" maxlength="16" dir="ltr" style="text-align:left">
+        <div class="hint">رقم مصري 11 رقم بيبدأ بـ01 — هتدخل بيه وصحابك هيدوروا عليك بيه</div>
+      </div>
       <div class="field">
-        <label for="in-username">اسم المستخدم</label>
-        <input id="in-username" type="text" placeholder="مثال: ahmed2026" autocomplete="username"
+        <label for="in-username" id="label-username">رقم الموبايل أو اسم المستخدم</label>
+        <input id="in-username" type="text" placeholder="01xxxxxxxxx أو ahmed2026" autocomplete="username"
                autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" dir="ltr" style="text-align:left">
-        <div class="hint hidden" id="username-hint">حروف إنجليزية وأرقام و _ بس، من غير مسافات — ده اللي صحابك هيدوروا عليك بيه</div>
+        <div class="hint hidden" id="username-hint">اختياري — حروف إنجليزية وأرقام و _ بس، من غير مسافات، وصحابك يقدروا يدوروا عليك بيه كمان</div>
       </div>
       <div class="field">
         <label for="in-password">كلمة السر</label>
@@ -307,7 +314,7 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
       <button class="btn-main" id="auth-submit" type="submit">دخول</button>
     </form>
   </div>
-  <p class="auth-note">سجّل باسم مستخدم وكلمة سر، وبعدها دور على صحابك باسم المستخدم وابدأ الكلام.</p>
+  <p class="auth-note">سجّل برقم موبايلك وكلمة سر، وبعدها دور على صحابك برقم الموبايل أو اسم المستخدم وابدأ الكلام.</p>
 </section>
 
 <!-- ================= APP ================= -->
@@ -370,7 +377,7 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
     <span>محادثة جديدة</span>
   </div>
   <div class="search-wrap" style="max-width:560px;width:100%;margin:0 auto">
-    <input id="user-search" type="search" placeholder="ابحث باسم المستخدم أو الاسم…" aria-label="ابحث عن مستخدم">
+    <input id="user-search" type="search" placeholder="ابحث برقم الموبايل أو اسم المستخدم أو الاسم…" aria-label="ابحث عن مستخدم">
   </div>
   <div class="list" id="user-list" style="max-width:560px;width:100%;margin:0 auto"></div>
 </section>
@@ -386,6 +393,7 @@ html[data-mode="dark"] .btn-danger{color:#f08a7d;border-color:#5c2a24}
       <div class="avatar" id="set-avatar">؟</div>
       <div class="nm" id="set-name"></div>
       <div class="un" id="set-username"></div>
+      <div class="ph hidden" id="set-phone"></div>
     </div>
     <div class="card">
       <h3>الملف الشخصي</h3>
@@ -611,51 +619,94 @@ function setAuthMode(mode){
   $("tab-login").classList.toggle("on", mode === "login");
   $("tab-register").classList.toggle("on", mode === "register");
   $("f-name").classList.toggle("hidden", mode !== "register");
+  $("f-phone").classList.toggle("hidden", mode !== "register");
   $("username-hint").classList.toggle("hidden", mode !== "register");
+  $("label-username").textContent = mode === "register"
+    ? "اسم المستخدم (اختياري)" : "رقم الموبايل أو اسم المستخدم";
+  $("in-username").placeholder = mode === "register" ? "مثال: ahmed2026" : "01xxxxxxxxx أو ahmed2026";
   $("auth-submit").textContent = mode === "register" ? "إنشاء الحساب" : "دخول";
   $("in-password").setAttribute("autocomplete", mode === "register" ? "new-password" : "current-password");
   hideAuthErr();
 }
+function normalizeDigits(s){
+  return String(s == null ? "" : s)
+    .replace(/[٠-٩]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+    .replace(/[۰-۹]/g, function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); });
+}
+function normalizePhone(raw){
+  var digits = normalizeDigits(raw).replace(/[^\d]/g, "");
+  if (digits.indexOf("0020") === 0) digits = "0" + digits.slice(4);
+  else if (digits.indexOf("20") === 0 && digits.length === 12) digits = "0" + digits.slice(2);
+  else if (digits.length === 10 && digits.charAt(0) === "1") digits = "0" + digits;
+  return digits;
+}
+function isValidPhone(phone){ return /^01\d{9}$/.test(phone); }
 function showAuthErr(msg){
   var e = $("auth-err"); e.textContent = msg; e.classList.remove("hidden");
 }
 function hideAuthErr(){ $("auth-err").classList.add("hidden"); }
 
+function profileLookup(field, value){
+  return rawFetch("/rest/v1/chat_profiles?select=id,username,phone&" + field + "=eq." + encodeURIComponent(value))
+    .then(function(r){ return r.ok && Array.isArray(r.data) && r.data.length ? r.data[0] : null; })
+    .catch(function(){ return null; });
+}
 function usernameTaken(username){
-  return rawFetch("/rest/v1/chat_profiles?select=id&username=eq." + encodeURIComponent(username))
-    .then(function(r){ return r.ok && r.data && r.data.length > 0; })
-    .catch(function(){ return false; });
+  return profileLookup("username", username).then(function(p){ return !!p; });
+}
+function phoneTaken(phone){
+  return profileLookup("phone", phone).then(function(p){ return !!p; });
 }
 
 function handleAuthSubmit(ev){
   ev.preventDefault();
   hideAuthErr();
-  var username = $("in-username").value.trim().toLowerCase();
   var password = $("in-password").value;
-  var displayName = $("in-name").value.trim();
-  if (!/^[a-z0-9_]{3,24}$/.test(username)){
-    showAuthErr("اسم المستخدم لازم يكون حروف إنجليزية أو أرقام أو _ ، من 3 لـ24 حرف، ومن غير مسافات.");
-    return;
-  }
-  if (password.length < 6){
-    showAuthErr("كلمة السر لازم تكون 6 حروف على الأقل.");
-    return;
-  }
-  if (authMode === "register" && !displayName){
-    showAuthErr("اكتب اسمك اللي هيظهر لصحابك.");
-    return;
-  }
   var btn = $("auth-submit");
-  btn.disabled = true;
-  btn.textContent = "استنى شوية…";
-  var email = username + "@beckham-chat.app";
-  var done = function(){ btn.disabled = false; setAuthMode(authMode); };
+  var done = function(){
+    btn.disabled = false;
+    btn.textContent = authMode === "register" ? "إنشاء الحساب" : "دخول";
+  };
+  var networkErr = function(){
+    done();
+    showAuthErr("مفيش اتصال بالإنترنت، اتأكد من الشبكة وجرّب تاني.");
+  };
 
   if (authMode === "register"){
-    usernameTaken(username).then(function(taken){
-      if (taken){
+    var displayName = $("in-name").value.trim();
+    var phone = normalizePhone($("in-phone").value);
+    var username = normalizeDigits($("in-username").value.trim()).toLowerCase();
+    if (!displayName){
+      showAuthErr("اكتب اسمك اللي هيظهر لصحابك.");
+      return;
+    }
+    if (!isValidPhone(phone)){
+      showAuthErr("اكتب رقم موبايل مصري صحيح: 11 رقم بيبدأ بـ01.");
+      return;
+    }
+    if (username && !/^[a-z0-9_]{3,24}$/.test(username)){
+      showAuthErr("اسم المستخدم لازم يكون حروف إنجليزية أو أرقام أو _ ، من 3 لـ24 حرف، ومن غير مسافات — أو سيبه فاضي.");
+      return;
+    }
+    if (password.length < 6){
+      showAuthErr("كلمة السر لازم تكون 6 حروف على الأقل.");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "استنى شوية…";
+    var email = phone + "@beckham-chat.app";
+    Promise.all([
+      phoneTaken(phone),
+      username ? usernameTaken(username) : Promise.resolve(false)
+    ]).then(function(taken){
+      if (taken[0]){
         done();
-        showAuthErr("اسم المستخدم ده متاخد بالفعل، جرّب اسم تاني.");
+        showAuthErr("رقم الموبايل ده متسجل قبل كده، سجّل دخولك بيه أو استخدم رقم تاني.");
+        return;
+      }
+      if (taken[1]){
+        done();
+        showAuthErr("اسم المستخدم ده متاخد بالفعل، جرّب اسم تاني أو سيبه فاضي.");
         return;
       }
       return rawFetch("/auth/v1/signup", { method: "POST", body: { email: email, password: password } })
@@ -664,7 +715,7 @@ function handleAuthSubmit(ev){
             done();
             var m = (r.data && (r.data.msg || r.data.message || r.data.error_description)) || "";
             if (/already|registered|exists/i.test(m))
-              showAuthErr("اسم المستخدم ده متاخد بالفعل، جرّب اسم تاني أو سجّل دخولك.");
+              showAuthErr("رقم الموبايل ده متسجل قبل كده، سجّل دخولك بيه أو استخدم رقم تاني.");
             else if (/password/i.test(m))
               showAuthErr("كلمة السر ضعيفة، جرّب كلمة سر أطول.");
             else
@@ -678,15 +729,33 @@ function handleAuthSubmit(ev){
             var uid = (sess.user && sess.user.id) || userId;
             return api("/rest/v1/chat_profiles", {
               method: "POST", prefer: "return=representation",
-              body: { id: uid, username: username, display_name: displayName, about: "أهلاً! أنا بستخدم BECKHAM CHAT", last_seen: new Date().toISOString() }
+              body: {
+                id: uid,
+                username: username || phone,
+                phone: phone,
+                display_name: displayName,
+                about: "أهلاً! أنا بستخدم BECKHAM CHAT",
+                last_seen: new Date().toISOString()
+              }
             }).then(function(pr){
-              done();
-              if (!pr.ok){
-                if (pr.status === 409) showAuthErr("اسم المستخدم ده متاخد بالفعل، جرّب اسم تاني.");
-                else showAuthErr("الحساب اتعمل بس حصلت مشكلة في حفظ الاسم، جرّب تسجّل دخولك.");
+              if (pr.ok){
+                done();
+                enterApp();
                 return;
               }
-              enterApp();
+              if (pr.status === 409){
+                return Promise.all([
+                  phoneTaken(phone),
+                  username ? usernameTaken(username) : Promise.resolve(false)
+                ]).then(function(t2){
+                  done();
+                  if (t2[1]) showAuthErr("اسم المستخدم ده متاخد بالفعل، جرّب اسم تاني أو سيبه فاضي.");
+                  else if (t2[0]) showAuthErr("رقم الموبايل ده متسجل قبل كده، سجّل دخولك بيه أو استخدم رقم تاني.");
+                  else showAuthErr("رقم الموبايل أو اسم المستخدم متسجل قبل كده، جرّب بيانات تانية.");
+                });
+              }
+              done();
+              showAuthErr("الحساب اتعمل بس حصلت مشكلة في حفظ البيانات، جرّب تسجّل دخولك برقم الموبايل.");
             });
           };
           if (s && s.access_token){ return proceed(s); }
@@ -695,25 +764,62 @@ function handleAuthSubmit(ev){
             method: "POST", body: { email: email, password: password }
           }).then(function(lr){
             var ls = lr.ok ? normalizeSession(lr.data) : null;
-            if (!ls){ done(); showAuthErr("الحساب اتعمل، سجّل دخولك دلوقتي."); setAuthMode("login"); return; }
+            if (!ls){
+              done();
+              setAuthMode("login");
+              showAuthErr("الحساب اتعمل، سجّل دخولك دلوقتي برقم موبايلك.");
+              return;
+            }
             return proceed(ls);
           });
         });
-    }).catch(function(){ done(); showAuthErr("مفيش اتصال بالإنترنت، اتأكد من الشبكة وجرّب تاني."); });
-  } else {
-    rawFetch("/auth/v1/token?grant_type=password", {
-      method: "POST", body: { email: email, password: password }
-    }).then(function(r){
-      done();
-      var s = r.ok ? normalizeSession(r.data) : null;
-      if (!s){
-        showAuthErr("اسم المستخدم أو كلمة السر غلط. لو لسه معندكش حساب، اعمل حساب جديد.");
-        return;
-      }
-      saveSession(s);
-      enterApp();
-    }).catch(function(){ done(); showAuthErr("مفيش اتصال بالإنترنت، اتأكد من الشبكة وجرّب تاني."); });
+    }).catch(networkErr);
+    return;
   }
+
+  // Login: one field, phone number or username.
+  var identifier = normalizeDigits($("in-username").value.trim()).toLowerCase();
+  var compact = identifier.replace(/[\s-]/g, "");
+  var isDigits = /^\+?\d+$/.test(compact);
+  if (!identifier){
+    showAuthErr("اكتب رقم الموبايل أو اسم المستخدم.");
+    return;
+  }
+  if (!isDigits && !/^[a-z0-9_]{3,24}$/.test(identifier)){
+    showAuthErr("اكتب رقم موبايل صحيح أو اسم مستخدم صحيح.");
+    return;
+  }
+  if (password.length < 6){
+    showAuthErr("كلمة السر لازم تكون 6 حروف على الأقل.");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "استنى شوية…";
+  var emailPromise;
+  if (isDigits){
+    emailPromise = Promise.resolve(normalizePhone(identifier) + "@beckham-chat.app");
+  } else {
+    // Accounts registered by phone sign in with the phone-derived email,
+    // so resolve the username to its phone first; older username-only
+    // accounts fall back to the username-derived email.
+    emailPromise = profileLookup("username", identifier).then(function(p){
+      return ((p && p.phone) ? p.phone : identifier) + "@beckham-chat.app";
+    });
+  }
+  emailPromise.then(function(loginEmail){
+    return rawFetch("/auth/v1/token?grant_type=password", {
+      method: "POST", body: { email: loginEmail, password: password }
+    });
+  }).then(function(r){
+    done();
+    var s = r.ok ? normalizeSession(r.data) : null;
+    if (!s){
+      showAuthErr("بيانات الدخول غلط، اتأكد من رقم الموبايل أو اسم المستخدم وكلمة السر. لو لسه معندكش حساب، اعمل حساب جديد.");
+      return;
+    }
+    saveSession(s);
+    enterApp();
+  }).catch(networkErr);
 }
 
 /* ================= app entry ================= */
@@ -732,9 +838,11 @@ function enterApp(){
       // Profile missing (e.g. signup interrupted): recreate from email prefix.
       var uname = session && session.user && session.user.email
         ? session.user.email.split("@")[0] : "user";
+      var body = { id: session.user.id, username: uname, display_name: uname, about: "", last_seen: new Date().toISOString() };
+      if (isValidPhone(uname)) body.phone = uname;
       return api("/rest/v1/chat_profiles", {
         method: "POST", prefer: "return=representation",
-        body: { id: session.user.id, username: uname, display_name: uname, about: "", last_seen: new Date().toISOString() }
+        body: body
       }).then(function(){ return refreshAll(true); });
     }
   }).catch(function(){});
@@ -755,7 +863,7 @@ function logout(){
 
 /* ================= data ================= */
 function fetchProfiles(){
-  return api("/rest/v1/chat_profiles?select=id,username,display_name,about,last_seen&order=display_name.asc")
+  return api("/rest/v1/chat_profiles?select=id,username,phone,display_name,about,last_seen&order=display_name.asc")
     .then(function(r){
       if (!r.ok || !Array.isArray(r.data)) return;
       profiles = {};
@@ -801,7 +909,9 @@ function renderMe(){
   if (!me) return;
   paintAvatar($("my-avatar"), me, false);
   $("my-name").textContent = me.display_name || me.username;
-  $("my-username").textContent = "@" + me.username;
+  $("my-username").textContent = me.phone && me.username !== me.phone
+    ? "@" + me.username + " • " + me.phone
+    : (me.phone || "@" + me.username);
 }
 function conversations(){
   var byPeer = {};
@@ -816,19 +926,21 @@ function conversations(){
 }
 function renderChatList(){
   if (!me) return;
-  var q = $("chat-search").value.trim().toLowerCase();
+  var q = normalizeDigits($("chat-search").value.trim()).toLowerCase();
+  var qDigits = q.replace(/[^\d]/g, "");
   var convs = conversations().filter(function(c){
     if (!q) return true;
     var p = profiles[c.peerId];
     if (!p) return false;
     return (p.display_name || "").toLowerCase().indexOf(q) >= 0 ||
-           (p.username || "").toLowerCase().indexOf(q) >= 0;
+           (p.username || "").toLowerCase().indexOf(q) >= 0 ||
+           (!!p.phone && qDigits.length >= 3 && p.phone.indexOf(qDigits) >= 0);
   });
   var list = $("chat-list");
   if (!convs.length){
     list.innerHTML = q
       ? '<div class="empty"><div class="big">🔍</div>مفيش محادثات مطابقة لبحثك.</div>'
-      : '<div class="empty"><div class="big">💬</div>لسه مفيش محادثات.<br>دوس على زرار المحادثة الجديدة ودور على صحابك باسم المستخدم.</div>';
+      : '<div class="empty"><div class="big">💬</div>لسه مفيش محادثات.<br>دوس على زرار المحادثة الجديدة ودور على صحابك برقم الموبايل أو اسم المستخدم.</div>';
     return;
   }
   list.innerHTML = "";
@@ -857,19 +969,21 @@ function renderChatList(){
 /* ================= rendering: users ================= */
 function renderUserList(){
   if (!me) return;
-  var q = $("user-search").value.trim().toLowerCase();
+  var q = normalizeDigits($("user-search").value.trim()).toLowerCase();
+  var qDigits = q.replace(/[^\d]/g, "");
   var users = Object.keys(profiles).map(function(k){ return profiles[k]; })
     .filter(function(p){ return p.id !== me.id; })
     .filter(function(p){
       if (!q) return true;
       return (p.display_name || "").toLowerCase().indexOf(q) >= 0 ||
-             (p.username || "").toLowerCase().indexOf(q) >= 0;
+             (p.username || "").toLowerCase().indexOf(q) >= 0 ||
+             (!!p.phone && qDigits.length >= 3 && p.phone.indexOf(qDigits) >= 0);
     })
     .sort(function(a, b){ return (a.display_name || "").localeCompare(b.display_name || "", "ar"); });
   var list = $("user-list");
   if (!users.length){
     list.innerHTML = '<div class="empty"><div class="big">👥</div>' +
-      (q ? "مفيش مستخدم بالاسم ده. اتأكد من اسم المستخدم وحاول تاني."
+      (q ? "مفيش مستخدم بالبيانات دي. اتأكد من رقم الموبايل أو اسم المستخدم وحاول تاني."
          : "لسه مفيش مستخدمين تانيين مسجلين.<br>ابعت لصحابك يسجلوا وهتلاقيهم هنا.") + '</div>';
     return;
   }
@@ -885,8 +999,11 @@ function renderUserList(){
       '</div>';
     paintAvatar(row.querySelector(".avatar"), p, true);
     row.querySelector(".row-name").textContent = p.display_name || p.username;
-    row.querySelector(".row-last").textContent =
-      "@" + p.username + (p.about ? " • " + p.about : "");
+    var sub = [];
+    if (p.username && p.username !== p.phone) sub.push("⁦@" + p.username + "⁩");
+    if (p.phone) sub.push("⁦" + p.phone + "⁩");
+    if (p.about) sub.push(p.about);
+    row.querySelector(".row-last").textContent = sub.join(" • ");
     row.addEventListener("click", function(){
       closeSheet("sheet-new");
       openConversation(p.id);
@@ -1024,7 +1141,10 @@ function openSettings(){
   if (!me) return;
   paintAvatar($("set-avatar"), me, false);
   $("set-name").textContent = me.display_name || me.username;
-  $("set-username").textContent = "@" + me.username;
+  $("set-username").textContent = me.username && me.username !== me.phone ? "@" + me.username : "";
+  $("set-username").classList.toggle("hidden", !(me.username && me.username !== me.phone));
+  $("set-phone").textContent = me.phone || "";
+  $("set-phone").classList.toggle("hidden", !me.phone);
   $("set-display-name").value = me.display_name || "";
   $("set-about").value = me.about || "";
   applyPrefs();
